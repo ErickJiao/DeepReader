@@ -1,0 +1,26 @@
+{
+  "name": "deepreader-desktop",
+  "productName": "DeepReader",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Context-aware AI reading companion",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --win --x64 --dir",
+    "dist": "electron-builder --win nsis portable --x64"
+  },
+  "build": {
+    "appId": "com.deepreader.desktop",
+    "productName": "DeepReader",
+    "directories": { "output": "release" },
+    "files": ["main.cjs", "package.json"],
+    "extraResources": [
+      { "from": "build/backend", "to": "backend" },
+      { "from": "build/frontend", "to": "frontend" }
+    ],
+    "win": { "icon": "icon.ico", "target": ["nsis", "portable"] },
+    "nsis": { "oneClick": false, "perMachine": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "deleteAppDataOnUninstall": false, "artifactName": "DeepReader_Setup_${version}.${ext}" },
+    "portable": { "artifactName": "DeepReader_Portable_${version}.${ext}" }
+  }
+}

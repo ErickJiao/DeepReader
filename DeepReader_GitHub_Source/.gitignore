@@ -1,0 +1,37 @@
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+ai_provider_settings.json
+
+# Local user data
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.log
+/backend/data/
+/backend/uploads/
+/backend/articles/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Node and build outputs
+node_modules/
+dist/
+build/
+/desktop/.build-venv/
+/desktop/.light-venv/
+/desktop/light-build/
+/desktop/release*/
+*.exe
+*.spec
